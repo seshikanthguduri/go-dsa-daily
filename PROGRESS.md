@@ -1,0 +1,17 @@
+# Progress
+
+Last updated: -
+
+## Week 1
+
+| Day | Problem | Topic | Status |
+| --- | ------- | ----- | ------ |
+| 1 | Two Sum | Hash map | |
+| 2 | Valid Anagram | Frequency count | |
+| 3 | Valid Palindrome | Two pointers | |
+| 4 | Reverse Linked List | Linked list | |
+| 5 | Valid Parentheses | Stack | |
+| 6 | Binary Search | Binary search | |
+| 7 | Fibonacci (Memoized) | Recursion and memoization | |
+
+## Daily log
