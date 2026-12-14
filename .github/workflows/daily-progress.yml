@@ -1,0 +1,52 @@
+name: Daily progress log
+
+on:
+  schedule:
+    - cron: "30 13 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-progress:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Add today's date to the progress log
+        run: |
+          python3 - <<'PYEOF'
+          import datetime
+          import pathlib
+
+          path = pathlib.Path("PROGRESS.md")
+          text = path.read_text()
+          today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+
+          lines = text.splitlines()
+          for i, line in enumerate(lines):
+              if line.startswith("Last updated:"):
+                  lines[i] = "Last updated: " + today
+                  break
+          text = "\n".join(lines) + "\n"
+
+          if "- " + today not in text:
+              if "## Daily log" not in text:
+                  text += "\n## Daily log\n"
+              text = text.rstrip("\n") + "\n- " + today + "\n"
+
+          path.write_text(text)
+          PYEOF
+
+      - name: Commit if changed
+        run: |
+          git config user.name "Seshikanth Guduri"
+          git config user.email "seshikanthguduri@gmail.com"
+          git add PROGRESS.md
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Update progress log for $(date -u +%F)"
+            git push
+          fi
