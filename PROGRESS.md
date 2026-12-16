@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: -
+Last updated: 2026-12-16
 
 ## Week 1
 
@@ -15,3 +15,4 @@ Last updated: -
 | 7 | Fibonacci (Memoized) | Recursion and memoization | |
 
 ## Daily log
+- 2026-12-16
