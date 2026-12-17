@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-12-16
+Last updated: 2026-12-17
 
 ## Week 1
 
@@ -16,3 +16,4 @@ Last updated: 2026-12-16
 
 ## Daily log
 - 2026-12-16
+- 2026-12-17
